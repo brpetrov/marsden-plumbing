@@ -24,6 +24,12 @@ import Icon from "./Icon.astro";
         Prefer WhatsApp?
         <a href={site.whatsappHref} class="font-semibold text-brand-700 underline">Message us</a>
       </p>
+
+      <!-- Photo layer: /public/images/work.jpg (portrait). Empty frame if absent. -->
+      <div
+        class="mt-8 hidden aspect-[4/3] w-full rounded-card border border-brand-100 bg-brand-100 bg-cover bg-center [background-image:url('/images/work.jpg')] lg:block"
+      >
+      </div>
     </div>
 
     <form
