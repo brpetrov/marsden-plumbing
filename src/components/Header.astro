@@ -1,0 +1,22 @@
+---
+import { site } from "../data/site";
+import Icon from "./Icon.astro";
+---
+
+<header class="sticky top-0 z-50 border-b border-brand-100 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="#top" class="font-display text-lg font-bold leading-tight text-brand-900 sm:text-xl">
+      Marsden <span class="text-accent-600">&amp; Son</span>
+      <span class="block text-[11px] font-sans font-medium tracking-wide text-muted">Plumbing &amp; Heating</span>
+    </a>
+
+    <a
+      href={site.phoneHref}
+      class="inline-flex items-center gap-2 rounded-full bg-accent-500 px-4 py-2.5 text-sm font-semibold text-brand-950 shadow-sm transition hover:bg-accent-400 sm:px-5 sm:text-base"
+    >
+      <Icon name="phone" size={18} />
+      <span class="hidden sm:inline">{site.phoneDisplay}</span>
+      <span class="sm:hidden">Call now</span>
+    </a>
+  </div>
+</header>

@@ -1,0 +1,41 @@
+---
+import { site } from "../data/site";
+import Icon from "./Icon.astro";
+---
+
+<section id="area" class="bg-brand-50">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center">
+    <div>
+      <h2 class="text-3xl font-bold text-brand-900 sm:text-4xl">Where we work</h2>
+      <p class="mt-3 text-lg text-muted">
+        Covering {site.areas[0]}, {site.areas[1]} and the surrounding West Yorkshire towns.
+      </p>
+      <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {
+          site.areas.map((area) => (
+            <li class="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-brand-900 shadow-sm">
+              <Icon name="map-pin" size={18} class="text-accent-600" />
+              <span class="font-medium">{area}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-6 text-muted">
+        Not sure if you're in our area? Give us a call — if we can't help, we'll point you to
+        someone who can.
+      </p>
+    </div>
+
+    <div class="overflow-hidden rounded-card border border-brand-100 shadow-sm">
+      <iframe
+        title="Map of our service area around Batley and Dewsbury"
+        src={site.mapEmbed}
+        width="100%"
+        height="360"
+        style="border:0;"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+</section>

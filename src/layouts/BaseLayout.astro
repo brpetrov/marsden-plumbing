@@ -1,0 +1,55 @@
+---
+import "../styles/global.css";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = site.seo.title, description = site.seo.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// LocalBusiness structured data — baked into every site built from this template.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  name: site.fullName,
+  description: site.seo.description,
+  telephone: site.phoneDisplay,
+  email: site.email,
+  areaServed: site.areas,
+  url: Astro.site?.toString(),
+  openingHours: "Mo-Fr 07:30-18:00, Sa 08:00-13:00",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Batley",
+    addressRegion: "West Yorkshire",
+    addressCountry: "GB",
+  },
+};
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.fullName} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-white antialiased">
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts (loaded in BaseLayout) */
+@import "@fontsource/figtree/400.css";
+@import "@fontsource/figtree/500.css";
+@import "@fontsource/figtree/600.css";
+@import "@fontsource/figtree/700.css";
+@import "@fontsource/fraunces/600.css";
+@import "@fontsource/fraunces/700.css";
+
+/*
+  DESIGN TOKENS — the single reskin point for this site.
+  To build a new site from this template: change the values below + the fonts above.
+*/
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  /* Brand: trustworthy navy + warm amber accent */
+  --color-brand-50: #eef4fb;
+  --color-brand-100: #d5e3f4;
+  --color-brand-200: #adc7e8;
+  --color-brand-500: #1f5299;
+  --color-brand-700: #123a72;
+  --color-brand-900: #0b2547;
+  --color-brand-950: #071731;
+
+  --color-accent-400: #ffb547;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+
+  --color-ink: #0d1b2a;
+  --color-muted: #4a5a6a;
+
+  --radius-card: 1rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+}

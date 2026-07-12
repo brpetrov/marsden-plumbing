@@ -1,0 +1,43 @@
+---
+import { site } from "../data/site";
+import Icon from "./Icon.astro";
+---
+
+<footer class="bg-brand-950 text-brand-100">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-3">
+    <div>
+      <p class="font-display text-lg font-bold text-white">{site.fullName}</p>
+      <p class="mt-2 text-sm">Gas Safe reg. {site.gasSafeReg} · Est. {site.established}</p>
+      <a href={site.phoneHref} class="mt-4 inline-flex items-center gap-2 font-semibold text-accent-400">
+        <Icon name="phone" size={18} />
+        {site.phoneDisplay}
+      </a>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wide text-white/70">Opening hours</p>
+      <ul class="mt-3 space-y-1 text-sm">
+        {
+          site.hours.map((h) => (
+            <li class="flex justify-between gap-4">
+              <span>{h.day}</span>
+              <span class="text-white">{h.time}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-wide text-white/70">Areas covered</p>
+      <p class="mt-3 text-sm">{site.areas.join(" · ")}</p>
+      <a href="/privacy" class="mt-4 inline-block text-sm underline hover:text-white">Privacy policy</a>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="mx-auto max-w-6xl px-4 py-5 text-center text-xs text-white/50 sm:px-6">
+      This is a demonstration website built to showcase web design. {site.fullName} is a fictional business.
+    </div>
+  </div>
+</footer>
