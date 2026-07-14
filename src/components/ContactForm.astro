@@ -1,5 +1,6 @@
 ---
 import { site } from "../data/site";
+import { withBase } from "../lib/url";
 import Icon from "./Icon.astro";
 ---
 
@@ -27,7 +28,8 @@ import Icon from "./Icon.astro";
 
       <!-- Photo layer: /public/images/work.jpg (portrait). Empty frame if absent. -->
       <div
-        class="mt-8 hidden aspect-[4/3] w-full rounded-card border border-brand-100 bg-brand-100 bg-cover bg-center [background-image:url('/images/work.jpg')] lg:block"
+        class="mt-8 hidden aspect-[4/3] w-full rounded-card border border-brand-100 bg-brand-100 bg-cover bg-center lg:block"
+        style={`background-image:url('${withBase("images/work.jpg")}')`}
       >
       </div>
     </div>
