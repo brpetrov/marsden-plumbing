@@ -13,8 +13,8 @@ export const site = {
   whatsappHref: "https://wa.me/447700900123",
   email: "hello@marsdenandson.co.uk",
   gasSafeReg: "123456",
-  // Web3Forms: replace with the real access key (see CLAUDE.md). Submissions land in the owner's inbox.
-  web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+  // Web3Forms: submissions land in the owner's inbox. Free key from web3forms.com.
+  web3formsKey: "10ae9f41-4a72-4f53-8c76-ccdff4d6e50c",
   areas: ["Batley", "Dewsbury", "Birstall", "Heckmondwike", "Mirfield", "Ossett"],
   hours: [
     { day: "Monday – Friday", time: "7:30am – 6:00pm" },
